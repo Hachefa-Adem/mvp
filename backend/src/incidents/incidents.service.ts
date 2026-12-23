@@ -3,11 +3,7 @@ import { IncidentStatus, Priority } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeGateway } from '../realtime/realtime.gateway';
 
-const seed = [
-  { id:'INC-1001', title:'Large pothole on Main Street', category:'Roads', status:'Pending', priority:'High', latitude:36.7538, longitude:3.0588, description:'Deep pothole near pedestrian crossing.', createdAt:'2026-12-20T09:00:00Z', images:[] },
-  { id:'INC-1002', title:'Water leak in neighborhood', category:'Water', status:'In Progress', priority:'Critical', latitude:36.7611, longitude:3.0508, description:'Continuous leak at curb.', createdAt:'2026-12-19T14:30:00Z', images:[] },
-  { id:'INC-1003', title:'Streetlight out', category:'Public Lighting', status:'Resolved', priority:'Medium', latitude:36.7458, longitude:3.0711, description:'Two adjacent lamps are dark.', createdAt:'2026-12-18T19:10:00Z', images:[] },
-];
+const seed:any[] = [];
 
 const statusToEnum:Record<string,IncidentStatus>={Pending:'PENDING','Under Review':'UNDER_REVIEW','In Progress':'IN_PROGRESS',Resolved:'RESOLVED',Archived:'ARCHIVED'};
 const enumToStatus:Record<IncidentStatus,string>={PENDING:'Pending',UNDER_REVIEW:'Under Review',IN_PROGRESS:'In Progress',RESOLVED:'Resolved',ARCHIVED:'Archived'};

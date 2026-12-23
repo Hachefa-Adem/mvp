@@ -6,8 +6,8 @@ import { JwtGuard } from '../auth/jwt.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 
-const interventions:any[]=[{id:'INT-501',incidentId:'INC-1001',teamId:'TEAM-1',status:'ASSIGNED',priority:'HIGH',deadline:'2026-12-24T18:00:00Z'}];
-const teams:any[]=[{id:'TEAM-1',name:'Road Maintenance Alpha',specialization:'Roads',members:[{id:'u2',name:'Sam Road'}]},{id:'TEAM-2',name:'Public Utilities',specialization:'Water and infrastructure',members:[{id:'u3',name:'Lee Pipes'}]}];
+const interventions:any[]=[];
+const teams:any[]=[];
 
 @ApiTags('operations')
 @Controller('api')

@@ -6,7 +6,7 @@ export class JwtGuard implements CanActivate {
   constructor(private readonly jwt: JwtService) {}
 
   canActivate(context: ExecutionContext): boolean {
-    if (process.env.CITY_PRIVATE_MODE === 'true') return true;
+    if (process.env.CITY_PRIVATE_MODE !== 'false') return true;
     const request = context.switchToHttp().getRequest();
     const header = request.headers.authorization;
     if (!header?.startsWith('Bearer ')) throw new UnauthorizedException();

@@ -24,6 +24,18 @@
   },
   "rewrites": [
     {
+      "source": "/docs/(.*)",
+      "destination": {
+        "service": "city-backend"
+      }
+    },
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "city-backend"
+      }
+    },
+    {
       "source": "/api/(.*)",
       "destination": {
         "service": "city-backend"

@@ -17,7 +17,7 @@ export class DashboardController {
       ]);
       return {total,pending,inProgress,resolved,highPriority,averageResolutionHours:null,source:'database'};
     }
-    return {total:128,pending:34,inProgress:41,resolved:53,highPriority:18,averageResolutionHours:46,source:'development-fallback'};
+    return {total:0,pending:0,inProgress:0,resolved:0,highPriority:0,averageResolutionHours:0,source:'empty-demo'};
   }
   @Get('trends')
   async trends() {
