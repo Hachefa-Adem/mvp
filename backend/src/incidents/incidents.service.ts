@@ -58,7 +58,8 @@ export class IncidentsService {
       await this.prisma.$executeRaw`UPDATE "Incident" SET location=ST_SetSRID(ST_MakePoint(${Number(body.longitude)},${Number(body.latitude)}),4326)::geography WHERE id=${row.id}`;
       await this.prisma.incidentHistory.create({data:{incidentId:row.id,status:'PENDING',note:'Report submitted'}});
       try {
-        const aiResponse=await fetch(`${process.env.AI_SERVICE_URL||'http://ai-service:8001'}/v1/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({incident_id:id,category_hint:body.category,description:body.description,latitude:Number(body.latitude),longitude:Number(body.longitude)})});
+        const aiBase=(process.env.CITY_AI_URL||process.env.AI_SERVICE_URL||'http://ai-service:8001').replace(/\/$/, '');
+        const aiResponse=await fetch(`${aiBase}/v1/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({incident_id:id,category_hint:body.category,description:body.description,latitude:Number(body.latitude),longitude:Number(body.longitude)})});
         if(aiResponse.ok){
           const ai:any=await aiResponse.json();
           const recommended=priorityToEnum[ai.severity?.recommended_priority||'Medium']||'MEDIUM';

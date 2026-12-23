@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "city-frontend": {
+      "root": "frontend",
+      "framework": "vite"
+    },
+    "city-backend": {
+      "root": "backend",
+      "framework": "nestjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "city-ai",
+          "format": "url",
+          "env": "CITY_AI_URL"
+        }
+      ]
+    },
+    "city-ai": {
+      "root": "ai-service",
+      "framework": "fastapi"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "city-backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "city-frontend"
+      }
+    }
+  ]
+}

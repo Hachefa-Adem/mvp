@@ -7,7 +7,7 @@ import { LayoutDashboard, AlertTriangle, Map, Wrench, Users, ChartNoAxesCombined
 import { io } from 'socket.io-client';
 import './styles.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:3000');
 type Incident={id:string,title:string,category:string,status:string,priority:string,latitude:number,longitude:number,description:string};
 const nav=[['Overview',LayoutDashboard],['Incidents',AlertTriangle],['Map',Map],['Interventions',Wrench],['Teams',Users],['Analytics',ChartNoAxesCombined],['Administration',Settings]];
 
