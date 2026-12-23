@@ -1,0 +1,10 @@
+{
+  "name":"city-platform",
+  "private":true,
+  "scripts":{
+    "backend":"npm --prefix backend run start",
+    "frontend":"npm --prefix frontend run dev",
+    "build":"npm --prefix backend run build && npm --prefix frontend run build",
+    "ai":"python -m uvicorn ai-service.main:app --app-dir . --host 127.0.0.1 --port 8001"
+  }
+}

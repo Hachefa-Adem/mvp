@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: city
+      POSTGRES_USER: city
+      POSTGRES_PASSWORD: city
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://city:city@postgres:5432/city?schema=public
+      JWT_SECRET: change-me
+      AI_SERVICE_URL: http://ai-service:8001
+      CITY_DATA_MODE: database
+      CITY_PRIVATE_MODE: "true"
+    ports: ["3000:3000"]
+    volumes: [backend_uploads:/app/uploads]
+    depends_on: [postgres, ai-service]
+  ai-service:
+    build: ./ai-service
+    ports: ["8001:8001"]
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_URL: http://localhost:3000
+volumes:
+  postgres_data:
+  backend_uploads:

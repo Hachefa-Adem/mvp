@@ -1,0 +1,7 @@
+{
+  "source": "NYC 311 Open Data (Socrata erm2-nwe9)",
+  "category_training_rows": 21535,
+  "priority_training_rows": 50000,
+  "priority_labels": "heuristic proxy labels; not validated emergency outcomes",
+  "category_labels": "mapped from public complaint descriptors to CITY taxonomy"
+}

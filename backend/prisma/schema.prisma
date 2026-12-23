@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IncidentStatus {
+  PENDING
+  UNDER_REVIEW
+  IN_PROGRESS
+  RESOLVED
+  ARCHIVED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum InterventionStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model Role {
+  id    String @id @default(cuid())
+  name  String @unique
+  users User[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  roleId       String
+  role         Role         @relation(fields: [roleId], references: [id])
+  incidents    Incident[]
+  teams        TeamMember[]
+  createdAt    DateTime     @default(now())
+}
+
+model IncidentCategory {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  incidents Incident[]
+}
+
+model Incident {
+  id          String             @id @default(cuid())
+  publicId    String             @unique
+  title       String
+  description String
+  categoryId  String
+  category    IncidentCategory   @relation(fields: [categoryId], references: [id])
+  status      IncidentStatus     @default(PENDING)
+  priority    Priority           @default(MEDIUM)
+  latitude    Float
+  longitude   Float
+  location    Unsupported("geography(Point, 4326)")?
+  reporterId  String?
+  reporter    User?              @relation(fields: [reporterId], references: [id])
+  images      IncidentImage[]
+  history     IncidentHistory[]
+  aiResults   AIAnalysisResult[]
+  intervention InterventionTask?
+  @@index([latitude, longitude])
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}
+
+model IncidentImage {
+  id         String   @id @default(cuid())
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  url        String
+  mimeType   String
+  createdAt  DateTime @default(now())
+}
+
+model IncidentHistory {
+  id         String   @id @default(cuid())
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  status     String
+  note       String?
+  createdAt  DateTime @default(now())
+}
+
+model Team {
+  id            String             @id @default(cuid())
+  name          String
+  specialization String
+  members       TeamMember[]
+  interventions InterventionTask[]
+}
+
+model TeamMember {
+  id     String @id @default(cuid())
+  teamId String
+  team   Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+}
+
+model InterventionTask {
+  id         String             @id @default(cuid())
+  incidentId String             @unique
+  incident   Incident           @relation(fields: [incidentId], references: [id])
+  teamId     String?
+  team       Team?              @relation(fields: [teamId], references: [id])
+  status     InterventionStatus @default(PENDING)
+  priority   Priority           @default(MEDIUM)
+  deadline   DateTime?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AIAnalysisResult {
+  id          String   @id @default(cuid())
+  incidentId  String
+  incident    Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  kind        String
+  payload     Json
+  modelStatus String
+  createdAt   DateTime @default(now())
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
